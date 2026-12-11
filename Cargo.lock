@@ -3233,7 +3233,6 @@ name = "pcr-sign"
 version = "0.1.0"
 dependencies = [
  "p384",
- "rand_core 0.6.4",
 ]
 
 [[package]]
