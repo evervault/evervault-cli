@@ -60,7 +60,9 @@ pub async fn get_logs(
         return Ok(());
     }
 
-    let mut output = minus::Pager::new();
+    let mut source = minus::source::InMemorySource::new();
+
+    let output = minus::Pager::new();
 
     output.set_prompt(format!(
         "Retrieved {} logs from {log_start_time} to {log_end_time}",
@@ -86,8 +88,10 @@ pub async fn get_logs(
                 .ok()
         })
         .for_each(|log_event| {
-            writeln!(output, "{}", log_event).unwrap();
+            writeln!(source, "{}", log_event).unwrap();
         });
+
+    output.set_data_source(source)?;
 
     Ok(minus::page_all(output)?)
 }
